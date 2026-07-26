@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<h2 class="mb-4">
+<i class="fa-solid fa-bell"></i>
+Notifications
+</h2>
+
+<div class="card shadow">
+
+<div class="card-header bg-warning">
+
+<h4>Recent Notifications</h4>
+
+</div>
+
+<div class="card-body">
+
+{% if notifications %}
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-warning">
+
+<tr>
+
+<th>ID</th>
+<th>Title</th>
+<th>Message</th>
+<th>Date</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for notification in notifications %}
+
+<tr>
+
+<td>{{ notification.id }}</td>
+
+<td>{{ notification.title }}</td>
+
+<td>{{ notification.message }}</td>
+
+<td>{{ notification.created_at.strftime('%d-%m-%Y %H:%M') }}</td>
+
+<td>
+
+{% if notification.is_read %}
+
+<span class="badge bg-success">
+Read
+</span>
+
+{% else %}
+
+<span class="badge bg-danger">
+Unread
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+{% if not notification.is_read %}
+
+<a href="/notification/read/{{ notification.id }}"
+class="btn btn-primary btn-sm">
+
+<i class="fa-solid fa-check"></i>
+
+Mark as Read
+
+</a>
+
+{% else %}
+
+<span class="text-success">
+
+✔ Already Read
+
+</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% else %}
+
+<div class="alert alert-info">
+
+No notifications available.
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

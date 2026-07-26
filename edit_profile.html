@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="card shadow-lg">
+
+<div class="card-header bg-primary text-white">
+
+<h3>
+<i class="fa-solid fa-user-pen"></i>
+Edit Profile
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<form method="POST"
+      enctype="multipart/form-data">
+
+<div class="text-center mb-4">
+
+{% if user.profile_photo %}
+
+<img src="{{ url_for('static', filename='uploads/' + user.profile_photo) }}"
+class="rounded-circle border"
+width="170"
+height="170">
+
+{% else %}
+
+<img src="{{ url_for('static', filename='uploads/default.png') }}"
+class="rounded-circle border"
+width="170"
+height="170">
+
+{% endif %}
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+Profile Photo
+</label>
+
+<input type="file"
+name="profile_photo"
+class="form-control">
+
+</div>
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label>Full Name</label>
+
+<input type="text"
+name="full_name"
+class="form-control"
+value="{{ user.full_name }}">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Username</label>
+
+<input type="text"
+name="username"
+class="form-control"
+value="{{ user.username }}">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Email</label>
+
+<input type="email"
+name="email"
+class="form-control"
+value="{{ user.email }}">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Mobile</label>
+
+<input type="text"
+name="mobile"
+class="form-control"
+value="{{ user.mobile }}">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Date of Birth</label>
+
+<input type="date"
+name="dob"
+class="form-control"
+value="{{ user.dob }}">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Gender</label>
+
+<select name="gender"
+class="form-select">
+
+<option {% if user.gender=="Male" %}selected{% endif %}>Male</option>
+
+<option {% if user.gender=="Female" %}selected{% endif %}>Female</option>
+
+<option {% if user.gender=="Other" %}selected{% endif %}>Other</option>
+
+</select>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Occupation</label>
+
+<input type="text"
+name="occupation"
+class="form-control"
+value="{{ user.occupation }}">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Monthly Income</label>
+
+<input type="number"
+name="monthly_income"
+class="form-control"
+value="{{ user.monthly_income }}">
+
+</div>
+
+<div class="col-12 mb-3">
+
+<label>Financial Goal</label>
+
+<input type="text"
+name="financial_goal"
+class="form-control"
+value="{{ user.financial_goal }}">
+
+</div>
+
+<div class="col-12 mb-3">
+
+<label>Address</label>
+
+<textarea name="address"
+class="form-control">{{ user.address }}</textarea>
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<label>City</label>
+
+<input type="text"
+name="city"
+class="form-control"
+value="{{ user.city }}">
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<label>State</label>
+
+<input type="text"
+name="state"
+class="form-control"
+value="{{ user.state }}">
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<label>Pincode</label>
+
+<input type="text"
+name="pincode"
+class="form-control"
+value="{{ user.pincode }}">
+
+</div>
+
+</div>
+
+<div class="d-grid gap-2">
+
+<button class="btn btn-success">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Changes
+
+</button>
+
+<a href="/delete_profile_photo"
+class="btn btn-danger">
+
+<i class="fa-solid fa-trash"></i>
+
+Remove Profile Photo
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

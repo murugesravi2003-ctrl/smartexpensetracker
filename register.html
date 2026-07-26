@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow-lg border-0">
+
+            <div class="card-header bg-primary text-white text-center">
+
+                <h3>
+                    <i class="fa-solid fa-user-plus"></i>
+                    User Registration
+                </h3>
+
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label>Username</label>
+
+                            <input type="text"
+                                   name="username"
+                                   class="form-control"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label>Full Name</label>
+
+                            <input type="text"
+                                   name="full_name"
+                                   class="form-control"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label>Email</label>
+
+                            <input type="email"
+                                   name="email"
+                                   class="form-control"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label>Password</label>
+
+                            <input type="password"
+                                   name="password"
+                                   class="form-control"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label>Mobile</label>
+
+                            <input type="text"
+                                   name="mobile"
+                                   class="form-control">
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label>Date of Birth</label>
+
+                            <input type="date"
+                                   name="dob"
+                                   class="form-control">
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label>Gender</label>
+
+                            <select name="gender" class="form-select">
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label>Occupation</label>
+
+                            <input type="text"
+                                   name="occupation"
+                                   class="form-control">
+
+                        </div>
+
+                        <div class="col-12 mb-3">
+
+                            <label>Address</label>
+
+                            <textarea name="address"
+                                      class="form-control"></textarea>
+
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+
+                            <label>City</label>
+
+                            <input type="text"
+                                   name="city"
+                                   class="form-control">
+
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+
+                            <label>State</label>
+
+                            <input type="text"
+                                   name="state"
+                                   class="form-control">
+
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+
+                            <label>Pincode</label>
+
+                            <input type="text"
+                                   name="pincode"
+                                   class="form-control">
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label>Monthly Income</label>
+
+                            <input type="number"
+                                   name="monthly_income"
+                                   class="form-control">
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label>Financial Goal</label>
+
+                            <input type="text"
+                                   name="financial_goal"
+                                   class="form-control">
+
+                        </div>
+
+                    </div>
+
+                    <div class="d-grid">
+
+                        <button class="btn btn-success btn-lg">
+
+                            <i class="fa-solid fa-user-check"></i>
+
+                            Register
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <hr>
+
+                <div class="text-center">
+
+                    Already have an account?
+
+                    <a href="/login">
+                        Login Here
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

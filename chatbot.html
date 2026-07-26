@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<h2 class="mb-4">
+<i class="fa-solid fa-robot"></i>
+AI Financial Suggestions
+</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="card bg-success text-white shadow mb-3">
+
+<div class="card-body text-center">
+
+<h5>Total Income</h5>
+
+<h2>₹ {{ income }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card bg-danger text-white shadow mb-3">
+
+<div class="card-body text-center">
+
+<h5>Total Expense</h5>
+
+<h2>₹ {{ expense }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card bg-primary text-white shadow mb-3">
+
+<div class="card-body text-center">
+
+<h5>Total Savings</h5>
+
+<h2>₹ {{ savings }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card shadow">
+
+<div class="card-header bg-dark text-white">
+
+<h4>
+<i class="fa-solid fa-lightbulb"></i>
+AI Suggestions
+</h4>
+
+</div>
+
+<div class="card-body">
+
+{% if suggestions %}
+
+<ul class="list-group">
+
+{% for suggestion in suggestions %}
+
+<li class="list-group-item">
+
+<i class="fa-solid fa-circle-check text-success"></i>
+
+{{ suggestion }}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+{% else %}
+
+<div class="alert alert-info">
+
+No suggestions available.
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<br>
+
+<div class="card shadow">
+
+<div class="card-header bg-info text-white">
+
+<h4>
+
+Investment Tips
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<ul>
+
+<li>💰 Save at least 20% of your monthly income.</li>
+
+<li>📈 Consider SIP investments for long-term growth.</li>
+
+<li>🏦 Keep an emergency fund for 6 months of expenses.</li>
+
+<li>💳 Avoid unnecessary credit card debt.</li>
+
+<li>📊 Review your monthly budget regularly.</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

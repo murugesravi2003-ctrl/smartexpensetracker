@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    <i class="fa-solid fa-chart-line"></i>
+    Dashboard
+</h2>
+
+<div class="row">
+
+    <div class="col-md-4 mb-3">
+        <div class="card text-white bg-success shadow">
+            <div class="card-body text-center">
+                <h5>Total Income</h5>
+                <h2>₹ {{ total_income }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card text-white bg-danger shadow">
+            <div class="card-body text-center">
+                <h5>Total Expense</h5>
+                <h2>₹ {{ total_expense }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card text-white bg-primary shadow">
+            <div class="card-body text-center">
+                <h5>Balance</h5>
+                <h2>₹ {{ balance }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mt-4">
+
+    <!-- Add Income -->
+
+    <div class="col-md-6">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-success text-white">
+
+                <h5>Add Income</h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <form action="/add_income" method="POST">
+
+                    <div class="mb-3">
+                        <label>Income Source</label>
+                        <input type="text" name="source" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Amount</label>
+                        <input type="number" name="amount" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Notes</label>
+                        <textarea name="notes" class="form-control"></textarea>
+                    </div>
+
+                    <button class="btn btn-success w-100">
+                        Add Income
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Add Expense -->
+
+    <div class="col-md-6">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-danger text-white">
+
+                <h5>Add Expense</h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <form action="/add_expense"
+                      method="POST"
+                      enctype="multipart/form-data">
+
+                    <div class="mb-3">
+                        <label>Title</label>
+                        <input type="text" name="title" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Category</label>
+                        <input type="text" name="category" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Amount</label>
+                        <input type="number" name="amount" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Notes</label>
+                        <textarea name="notes" class="form-control"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Receipt</label>
+                        <input type="file"
+                               name="receipt"
+                               class="form-control">
+                    </div>
+
+                    <button class="btn btn-danger w-100">
+                        Add Expense
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr>
+
+<h3 class="mt-4">
+    Recent Expenses
+</h3>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Receipt</th>
+            <th>Action</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for expense in expenses %}
+
+        <tr>
+
+            <td>{{ expense.title }}</td>
+
+            <td>{{ expense.category }}</td>
+
+            <td>₹ {{ expense.amount }}</td>
+
+            <td>{{ expense.date.strftime('%d-%m-%Y') }}</td>
+
+            <td>
+
+                {% if expense.receipt %}
+
+                <a href="{{ url_for('static',
+                filename='uploads/' + expense.receipt) }}"
+                target="_blank">
+
+                View
+
+                </a>
+
+                {% else %}
+
+                No Receipt
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                <a href="/edit_expense/{{ expense.id }}"
+                   class="btn btn-warning btn-sm">
+
+                    Edit
+
+                </a>
+
+                <a href="/delete_expense/{{ expense.id }}"
+                   class="btn btn-danger btn-sm">
+
+                    Delete
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

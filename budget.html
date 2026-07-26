@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<h2 class="mb-4">
+    <i class="fa-solid fa-wallet"></i>
+    Monthly Budget
+</h2>
+
+<div class="row">
+
+<div class="col-md-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+<h4>Set Budget</h4>
+
+</div>
+
+<div class="card-body">
+
+<form action="/set_budget" method="POST">
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Monthly Budget (₹)
+
+</label>
+
+<input type="number"
+name="amount"
+class="form-control"
+placeholder="Enter Budget"
+required>
+
+</div>
+
+<div class="d-grid">
+
+<button class="btn btn-success">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Budget
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-7">
+
+<div class="card shadow">
+
+<div class="card-header bg-dark text-white">
+
+<h4>Budget Summary</h4>
+
+</div>
+
+<div class="card-body">
+
+{% if budget %}
+
+<table class="table table-bordered">
+
+<tr>
+<th>Monthly Budget</th>
+<td>₹ {{ budget.amount }}</td>
+</tr>
+
+<tr>
+<th>Total Expense</th>
+<td>₹ {{ total_expense }}</td>
+</tr>
+
+<tr>
+<th>Remaining Budget</th>
+<td>₹ {{ budget.amount - total_expense }}</td>
+</tr>
+
+<tr>
+
+<th>Status</th>
+
+<td>
+
+{% if total_expense > budget.amount %}
+
+<span class="badge bg-danger">
+
+Budget Exceeded
+
+</span>
+
+{% elif total_expense >= budget.amount * 0.8 %}
+
+<span class="badge bg-warning text-dark">
+
+80% Budget Used
+
+</span>
+
+{% else %}
+
+<span class="badge bg-success">
+
+Within Budget
+
+</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+</table>
+
+{% else %}
+
+<div class="alert alert-info">
+
+No budget has been set yet.
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

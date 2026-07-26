@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<h2 class="mb-4">
+<i class="fa-solid fa-chart-pie"></i>
+Reports & Analytics
+</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="card bg-success text-white shadow mb-3">
+
+<div class="card-body text-center">
+
+<h5>Total Income</h5>
+
+<h2>₹ {{ total_income }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card bg-danger text-white shadow mb-3">
+
+<div class="card-body text-center">
+
+<h5>Total Expense</h5>
+
+<h2>₹ {{ total_expense }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card bg-primary text-white shadow mb-3">
+
+<div class="card-body text-center">
+
+<h5>Balance</h5>
+
+<h2>₹ {{ balance }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+
+<h3>Charts</h3>
+
+<div class="row">
+
+<div class="col-md-6 mb-4">
+
+<div class="card shadow">
+
+<div class="card-header bg-info text-white">
+
+Pie Chart
+
+</div>
+
+<div class="card-body text-center">
+
+<img src="{{ url_for('static', filename='pie_chart.png') }}"
+class="img-fluid">
+
+<br><br>
+
+<a href="/pie_chart"
+class="btn btn-info">
+
+Generate Pie Chart
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-6 mb-4">
+
+<div class="card shadow">
+
+<div class="card-header bg-warning">
+
+Bar Chart
+
+</div>
+
+<div class="card-body text-center">
+
+<img src="{{ url_for('static', filename='bar_chart.png') }}"
+class="img-fluid">
+
+<br><br>
+
+<a href="/bar_chart"
+class="btn btn-warning">
+
+Generate Bar Chart
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-6 mb-4">
+
+<div class="card shadow">
+
+<div class="card-header bg-secondary text-white">
+
+Line Chart
+
+</div>
+
+<div class="card-body text-center">
+
+<img src="{{ url_for('static', filename='line_chart.png') }}"
+class="img-fluid">
+
+<br><br>
+
+<a href="/line_chart"
+class="btn btn-secondary">
+
+Generate Line Chart
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-6 mb-4">
+
+<div class="card shadow">
+
+<div class="card-header bg-dark text-white">
+
+Month Comparison
+
+</div>
+
+<div class="card-body text-center">
+
+<img src="{{ url_for('static', filename='month_chart.png') }}"
+class="img-fluid">
+
+<br><br>
+
+<a href="/month_comparison"
+class="btn btn-dark">
+
+Generate Chart
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+
+<h3>Export Reports</h3>
+
+<div class="d-flex gap-3">
+
+<a href="/export/pdf"
+class="btn btn-danger">
+
+<i class="fa-solid fa-file-pdf"></i>
+
+PDF
+
+</a>
+
+<a href="/export/excel"
+class="btn btn-success">
+
+<i class="fa-solid fa-file-excel"></i>
+
+Excel
+
+</a>
+
+<a href="/export/csv"
+class="btn btn-primary">
+
+<i class="fa-solid fa-file-csv"></i>
+
+CSV
+
+</a>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<h2 class="mb-4">
+<i class="fa-solid fa-piggy-bank"></i>
+Savings Tracker
+</h2>
+
+<div class="row">
+
+<div class="col-md-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-success text-white">
+
+<h4>Add Saving Goal</h4>
+
+</div>
+
+<div class="card-body">
+
+<form action="/add_saving" method="POST">
+
+<div class="mb-3">
+
+<label>Goal Name</label>
+
+<input type="text"
+name="goal_name"
+class="form-control"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Target Amount</label>
+
+<input type="number"
+name="target_amount"
+class="form-control"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Saved Amount</label>
+
+<input type="number"
+name="saved_amount"
+class="form-control"
+required>
+
+</div>
+
+<div class="d-grid">
+
+<button class="btn btn-success">
+
+<i class="fa-solid fa-plus"></i>
+
+Add Goal
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-7">
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+<h4>Saving Goals</h4>
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-primary">
+
+<tr>
+
+<th>ID</th>
+<th>Goal</th>
+<th>Target</th>
+<th>Saved</th>
+<th>Progress</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for saving in savings %}
+
+<tr>
+
+<td>{{ saving.id }}</td>
+
+<td>{{ saving.goal_name }}</td>
+
+<td>₹ {{ saving.target_amount }}</td>
+
+<td>₹ {{ saving.saved_amount }}</td>
+
+<td>
+
+<div class="progress">
+
+<div class="progress-bar bg-success"
+
+style="width:
+{{ (saving.saved_amount / saving.target_amount * 100) if saving.target_amount else 0 }}%;">
+
+{{ "%.1f"|format((saving.saved_amount / saving.target_amount * 100) if saving.target_amount else 0) }}%
+
+</div>
+
+</div>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
