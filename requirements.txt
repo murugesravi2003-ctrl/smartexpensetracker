@@ -4,3 +4,5 @@ Werkzeug
 reportlab
 openpyxl
 matplotlib
+pandas
+gunicorn
